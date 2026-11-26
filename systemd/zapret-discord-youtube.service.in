@@ -1,0 +1,15 @@
+[Unit]
+Description=Zapret Discord & YouTube DPI Bypass (nfqws2 + nftables)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=__BASE_DIR__
+ExecStart=__BASE_DIR__/zapret.sh daemon-run
+ExecStopPost=__BASE_DIR__/zapret.sh fw-down
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
